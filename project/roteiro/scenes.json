@@ -1,0 +1,138 @@
+[
+  {
+    "id": "scene_001",
+    "duration": "auto",
+    "narration": "Um editor de vídeo pode ser simples sem ser genérico.",
+    "voice_audio": "",
+    "visuals": [
+      {
+        "type": "color",
+        "color": "#172554",
+        "motion": "slow_zoom_in"
+      }
+    ],
+    "captions": {
+      "enabled": true,
+      "mode": "auto_from_narration",
+      "text": "Um editor simples não precisa ser genérico.",
+      "style": "youtube_highlight",
+      "highlight_words": [
+        "simples",
+        "genérico"
+      ]
+    },
+    "transition_in": "none",
+    "transition_out": "hard_cut",
+    "sfx": [],
+    "overlays": [
+      {
+        "type": "text",
+        "text": "EDIÇÃO DECLARATIVA",
+        "at": 0.25,
+        "duration": 1.4,
+        "position": "center",
+        "font_size": 82,
+        "color": "#7DD3FC"
+      }
+    ],
+    "editor_notes": {
+      "emotion": "curiosity",
+      "pace": "fast",
+      "visual_intensity": 2,
+      "reason": "Abrir com uma tese clara e tipografia forte, sem transição ornamental."
+    }
+  },
+  {
+    "id": "scene_002",
+    "duration": "auto",
+    "narration": "Cada cena declara intenção, visual e ritmo. O áudio real define o tempo da legenda.",
+    "voice_audio": "",
+    "visuals": [
+      {
+        "type": "color",
+        "color": "#3B0764",
+        "motion": "pan_right"
+      },
+      {
+        "type": "color",
+        "color": "#701A75",
+        "motion": "slow_zoom_out"
+      }
+    ],
+    "captions": {
+      "enabled": true,
+      "mode": "auto_from_narration",
+      "style": "youtube_highlight"
+    },
+    "transition_in": "none",
+    "transition_out": "dip_to_black",
+    "sfx": [],
+    "overlays": [
+      {
+        "type": "rectangle",
+        "at": 0.35,
+        "duration": 1.8,
+        "position": "center",
+        "width": 1180,
+        "height": 210,
+        "color": "#00000088"
+      },
+      {
+        "type": "text",
+        "text": "INTENÇÃO  →  ÁUDIO  →  TIMELINE",
+        "at": 0.45,
+        "duration": 1.6,
+        "position": "center",
+        "font_size": 62
+      }
+    ],
+    "editor_notes": {
+      "emotion": "clarity",
+      "pace": "medium",
+      "visual_intensity": 1,
+      "reason": "Mostrar o fluxo em vez de preencher a tela com uma imagem aleatória."
+    }
+  },
+  {
+    "id": "scene_003",
+    "duration": "auto",
+    "narration": "O JSON não substitui direção. Ele torna a direção legível e editável.",
+    "voice_audio": "",
+    "visuals": [
+      {
+        "type": "color",
+        "color": "#052E16",
+        "motion": "pan_up"
+      }
+    ],
+    "captions": {
+      "enabled": true,
+      "mode": "auto_from_narration",
+      "style": "youtube_highlight",
+      "highlight_words": [
+        "direção",
+        "editável"
+      ]
+    },
+    "transition_in": "fade",
+    "transition_out": "fade",
+    "sfx": [],
+    "overlays": [
+      {
+        "type": "text",
+        "text": "INTENÇÃO HUMANA,\nPROCESSO AUTOMATIZÁVEL.",
+        "at": 0.25,
+        "duration": 2.2,
+        "position": "center",
+        "font_size": 70,
+        "color": "#86EFAC"
+      }
+    ],
+    "editor_notes": {
+      "emotion": "resolution",
+      "pace": "slow",
+      "visual_intensity": 0,
+      "reason": "Encerrar com uma frase curta e espaço visual."
+    }
+  }
+]

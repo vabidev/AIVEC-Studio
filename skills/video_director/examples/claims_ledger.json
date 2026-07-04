@@ -1,0 +1,62 @@
+[
+  {
+    "claim": "A versão Y da ferramenta X foi publicada em 2026-01-15.",
+    "status": "verified",
+    "claim_type": "fact",
+    "source_type": "official_release",
+    "source_title": "Tool X version Y release",
+    "source_url_or_reference": "https://example.org/official/releases/y",
+    "date_checked": "2026-07-04",
+    "confidence": "high",
+    "used_in_scene": "scene_002",
+    "notes": "Substituir a URL ilustrativa por uma fonte real antes de usar."
+  },
+  {
+    "claim": "A mudança sugere maior foco em fluxos avançados.",
+    "status": "opinion",
+    "claim_type": "inference",
+    "source_type": "editorial_analysis",
+    "source_title": "Inferência baseada nas notas da versão e na documentação",
+    "source_url_or_reference": "claims factuais relacionados neste ledger",
+    "date_checked": "2026-07-04",
+    "confidence": "medium",
+    "used_in_scene": "scene_004",
+    "notes": "Apresentar como leitura do canal, não como intenção declarada pela empresa."
+  },
+  {
+    "claim": "Para iniciantes, a nova interface pode ser confusa.",
+    "status": "opinion",
+    "claim_type": "opinion",
+    "source_type": "channel_editorial_view",
+    "source_title": "Avaliação editorial após teste local",
+    "source_url_or_reference": "project/research/test_notes/interface_test.md",
+    "date_checked": "2026-07-04",
+    "confidence": "medium",
+    "used_in_scene": "scene_005",
+    "notes": "Explicar o cenário e evitar universalizar a experiência."
+  },
+  {
+    "claim": "A versão Y é 30% mais rápida em qualquer computador.",
+    "status": "uncertain",
+    "claim_type": "fact",
+    "source_type": "partial_local_test",
+    "source_title": "Teste local em uma única configuração",
+    "source_url_or_reference": "project/research/test_notes/performance_test.md",
+    "date_checked": "2026-07-04",
+    "confidence": "low",
+    "used_in_scene": "",
+    "notes": "A amostra não sustenta generalização; não apresentar como certeza."
+  },
+  {
+    "claim": "O plano gratuito manterá os mesmos limites no próximo trimestre.",
+    "status": "remove",
+    "claim_type": "fact",
+    "source_type": "community_rumor",
+    "source_title": "Comentário sem confirmação oficial",
+    "source_url_or_reference": "não usar como fonte factual",
+    "date_checked": "2026-07-04",
+    "confidence": "low",
+    "used_in_scene": "",
+    "notes": "Afirmação futura não comprovada; removida do roteiro."
+  }
+]

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Director"
+  short_description: "Dirija vídeos com pesquisa, identidade e autoria"
+  default_prompt: "Use $video-director para ler a identidade do canal, pesquisar as afirmações e transformar meu brief em um vídeo dirigido e pronto para os JSONs do projeto."

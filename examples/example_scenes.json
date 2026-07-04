@@ -1,0 +1,48 @@
+[
+  {
+    "id": "scene_001",
+    "duration": "auto",
+    "narration": "Esse vídeo parece normal. Mas tem um detalhe que muda a leitura.",
+    "voice_audio": "assets/generated_voice/scene_001.wav",
+    "visuals": [
+      {
+        "type": "image",
+        "path": "assets/images/example.png",
+        "fit": "cover",
+        "motion": "slow_zoom_in"
+      }
+    ],
+    "captions": {
+      "enabled": true,
+      "mode": "auto_from_narration",
+      "text": "Um detalhe muda a leitura.",
+      "style": "youtube_highlight",
+      "highlight_words": ["detalhe"]
+    },
+    "transition_in": "none",
+    "transition_out": "hard_cut",
+    "sfx": [
+      {
+        "path": "assets/sfx/click.mp3",
+        "at": 1.2,
+        "volume": 0.5
+      }
+    ],
+    "overlays": [
+      {
+        "type": "text",
+        "text": "DETALHE IMPORTANTE",
+        "at": 2,
+        "duration": 2,
+        "position": "center"
+      }
+    ],
+    "editor_notes": {
+      "emotion": "curiosity",
+      "pace": "medium",
+      "visual_intensity": 1,
+      "reason": "Apontar um detalhe verificável e ampliar exatamente essa região."
+    }
+  }
+]
+

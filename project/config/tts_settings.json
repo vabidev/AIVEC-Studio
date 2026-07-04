@@ -1,0 +1,34 @@
+{
+  "enabled": true,
+  "engine": "silent",
+  "language": "pt-BR",
+  "voice_name": "default",
+  "output_format": "wav",
+  "sample_rate": 22050,
+  "segments_mode": "by_caption",
+  "caption_mode": "short_chunks",
+  "pause_between_segments_ms": 180,
+  "engines": {
+    "piper": {
+      "enabled": false,
+      "command": "piper",
+      "model_path": "project/assets/voices/model.onnx",
+      "config_path": "project/assets/voices/model.onnx.json"
+    },
+    "espeak": {
+      "enabled": true,
+      "command": "espeak-ng",
+      "voice": "pt-br",
+      "speed": 165
+    },
+    "custom_cli": {
+      "enabled": false,
+      "command_template": "my-tts --text {text} --out {output}"
+    },
+    "silent": {
+      "enabled": true,
+      "words_per_minute": 155
+    }
+  }
+}
+

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "seg_001",
+    "scene_id": "scene_001",
+    "text": "Um editor de vídeo pode ser simples.",
+    "caption": "Um editor pode ser simples.",
+    "pause_after_ms": 100
+  },
+  {
+    "id": "seg_002",
+    "scene_id": "scene_001",
+    "text": "Sem ser genérico.",
+    "caption": "Sem ser genérico.",
+    "pause_after_ms": 260
+  },
+  {
+    "id": "seg_003",
+    "scene_id": "scene_002",
+    "text": "Cada cena declara intenção, visual e ritmo.",
+    "caption": "Intenção, visual e ritmo.",
+    "pause_after_ms": 160
+  },
+  {
+    "id": "seg_004",
+    "scene_id": "scene_002",
+    "text": "O áudio real define o tempo da legenda.",
+    "caption": "O áudio define a legenda.",
+    "pause_after_ms": 280
+  },
+  {
+    "id": "seg_005",
+    "scene_id": "scene_003",
+    "text": "O JSON não substitui direção. Ele torna a direção legível e editável.",
+    "caption": "Direção legível e editável.",
+    "pause_after_ms": 200
+  }
+]

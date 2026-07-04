@@ -1,0 +1,17 @@
+{
+  "resolution": "1920x1080",
+  "fps": 30,
+  "format": "youtube_16_9",
+  "background_color": "#10121A",
+  "default_transition": "hard_cut",
+  "transition_duration": 0.35,
+  "default_image_duration": 5,
+  "output_filename": "final_video.mp4",
+  "background_music": "",
+  "preview": {
+    "resolution": "854x480",
+    "fps": 24,
+    "max_duration": 30
+  }
+}
+

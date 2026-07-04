@@ -1,0 +1,125 @@
+{
+  "why_bad": [
+    "O gancho promete choque, mas não define pergunta nem prova.",
+    "Todas as cenas repetem stock, zoom lento, fade e whoosh.",
+    "As imagens ilustram palavras e não demonstram afirmações.",
+    "As legendas são parágrafos que competem com a narração.",
+    "Não existe respiro, contraste, interpretação ou conclusão específica.",
+    "O plano poderia ser usado para qualquer tema trocando o substantivo."
+  ],
+  "bad_plan": {
+    "promise": "Mostrar algo incrível que vai mudar tudo.",
+    "audience": "Todo mundo.",
+    "hook": "Você não vai acreditar no que aconteceu.",
+    "structure": "Introdução, três fatos genéricos e pedido de like.",
+    "rhythm": "Rápido o tempo todo.",
+    "visual_rule": "Trocar stock a cada três segundos.",
+    "transition_rule": "Usar fade para parecer profissional.",
+    "audio_rule": "Música épica e whoosh em todo corte."
+  },
+  "scenes": [
+    {
+      "id": "scene_bad_001",
+      "duration": 13,
+      "narration": "Você não vai acreditar no que está prestes a descobrir neste vídeo incrível.",
+      "visuals": [
+        {
+          "type": "image",
+          "path": "assets/images/random_surprised_person.jpg",
+          "fit": "cover",
+          "motion": "slow_zoom_in"
+        }
+      ],
+      "captions": {
+        "enabled": true,
+        "text": "VOCÊ NÃO VAI ACREDITAR NO QUE ESTÁ PRESTES A DESCOBRIR NESTE VÍDEO INCRÍVEL"
+      },
+      "transition_out": "fade",
+      "sfx": [
+        {
+          "path": "assets/sfx/whoosh.wav",
+          "at": 0,
+          "volume": 1
+        }
+      ],
+      "editor_notes": {
+        "emotion": "maximum_hype",
+        "pace": "fast",
+        "visual_intensity": 3,
+        "reason": "Prender atenção."
+      }
+    },
+    {
+      "id": "scene_bad_002",
+      "duration": 12,
+      "narration": "Isso é muito importante para entendermos todo o assunto de uma forma realmente completa.",
+      "visuals": [
+        {
+          "type": "image",
+          "path": "assets/images/random_laptop_stock.jpg",
+          "fit": "cover",
+          "motion": "slow_zoom_in"
+        }
+      ],
+      "captions": {
+        "enabled": true,
+        "text": "Isso é muito importante para entendermos todo o assunto de uma forma realmente completa."
+      },
+      "transition_out": "fade",
+      "sfx": [
+        {
+          "path": "assets/sfx/whoosh.wav",
+          "at": 0,
+          "volume": 1
+        }
+      ],
+      "editor_notes": {
+        "emotion": "maximum_hype",
+        "pace": "fast",
+        "visual_intensity": 3,
+        "reason": "Continuar dinâmico."
+      }
+    },
+    {
+      "id": "scene_bad_003",
+      "duration": 10,
+      "narration": "E é isso. Se você gostou, deixe o like e se inscreva para mais conteúdos incríveis.",
+      "visuals": [
+        {
+          "type": "image",
+          "path": "assets/images/random_city_stock.jpg",
+          "fit": "cover",
+          "motion": "slow_zoom_in"
+        }
+      ],
+      "captions": {
+        "enabled": true,
+        "text": "LIKE + INSCREVA-SE + ATIVE O SININHO"
+      },
+      "transition_out": "fade",
+      "sfx": [
+        {
+          "path": "assets/sfx/whoosh.wav",
+          "at": 0,
+          "volume": 1
+        }
+      ],
+      "editor_notes": {
+        "emotion": "maximum_hype",
+        "pace": "fast",
+        "visual_intensity": 3,
+        "reason": "Final padrão."
+      }
+    }
+  ],
+  "failed_self_review": {
+    "hook": 3,
+    "clarity": 2,
+    "rhythm": 2,
+    "visual_variety": 1,
+    "transformative_editing": 1,
+    "low_mass_content_risk": 1,
+    "required_action": "Não renderizar. Redefinir promessa, provas e estrutura."
+  }
+}
+

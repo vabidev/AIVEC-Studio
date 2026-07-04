@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db
+
+# Saídas e arquivos temporários de renderização
+project/output/*.mp4
+project/output/*.wav
+project/output/logs/*
+!project/output/logs/.gitkeep
+project/assets/generated_voice/*
+!project/assets/generated_voice/.gitkeep
+

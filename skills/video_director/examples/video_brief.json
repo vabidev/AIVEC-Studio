@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "video_topic": "Piper versus eSpeak NG para protótipos de vídeo local",
+  "objective": "Ajudar o espectador a escolher uma engine de TTS local conforme naturalidade, facilidade e ambiente.",
+  "audience": "Criadores e desenvolvedores iniciantes que querem testar narração offline.",
+  "promise": "Ao final, o espectador saberá quando escolher Piper, eSpeak NG ou apenas áudio silencioso de teste.",
+  "approximate_duration_minutes": 8,
+  "format": "technical_comparison",
+  "desired_tone": [
+    "prático",
+    "honesto",
+    "sem torcida por ferramenta"
+  ],
+  "required_sources": [
+    "Documentação oficial do Piper consultada na data da pesquisa",
+    "Documentação oficial do eSpeak NG",
+    "Releases oficiais dos projetos",
+    "Testes locais registrados com sistema e versão"
+  ],
+  "restrictions": [
+    "Não declarar uma engine como melhor em todos os cenários.",
+    "Não reproduzir voz ou modelo sem licença compatível.",
+    "Não usar preço, compatibilidade ou versão sem data e fonte.",
+    "Não prometer funcionamento idêntico em todos os aparelhos Android."
+  ],
+  "humor_level": 1,
+  "humor_scale": "0_sem_humor_a_5_muito_humor",
+  "depth_level": 3,
+  "depth_scale": "1_introdutório_a_5_especialista",
+  "primary_call_to_action": "Executar o mesmo texto nas engines disponíveis e comparar no próprio ambiente antes de escolher.",
+  "generic_content_risk": {
+    "level": "medium",
+    "reason": "Comparações de ferramentas costumam virar listas genéricas de prós e contras.",
+    "mitigation": [
+      "Usar o mesmo roteiro, máquina e critérios.",
+      "Mostrar formas de onda, tempo de geração e erros reais.",
+      "Condicionar a recomendação ao cenário."
+    ]
+  },
+  "required_original_contribution": [
+    "Tabela de decisão criada para o vídeo",
+    "Teste local reproduzível",
+    "Demonstração de fallback silencioso",
+    "Explicação das limitações em Windows, Linux e Termux"
+  ],
+  "success_criteria": [
+    "A promessa é respondida sem ranking absoluto.",
+    "Toda afirmação técnica importante possui item no claims ledger.",
+    "O espectador consegue repetir o teste."
+  ]
+}
+

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "seg_001",
+    "scene_id": "scene_001",
+    "text": "Qual dessas duas versões explica primeiro?",
+    "caption": "Qual comunica primeiro?",
+    "pause_after_ms": 220
+  },
+  {
+    "id": "seg_002",
+    "scene_id": "scene_002",
+    "text": "A diferença está neste intervalo.",
+    "caption": "A diferença está aqui.",
+    "pause_after_ms": 140
+  },
+  {
+    "id": "seg_003",
+    "scene_id": "scene_002",
+    "text": "Onze segundos passam sem informação nova.",
+    "caption": "11 segundos vazios.",
+    "pause_after_ms": 320
+  },
+  {
+    "id": "seg_004",
+    "scene_id": "scene_003",
+    "text": "Automatize a execução.",
+    "caption": "Automatize a execução.",
+    "pause_after_ms": 260
+  },
+  {
+    "id": "seg_005",
+    "scene_id": "scene_003",
+    "text": "Mas continue dirigindo a decisão.",
+    "caption": "Dirija a decisão.",
+    "pause_after_ms": 180
+  }
+]
+

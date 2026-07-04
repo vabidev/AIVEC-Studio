@@ -1,0 +1,189 @@
+{
+  "intent": {
+    "format": "mini_documentary",
+    "promise": "Demonstrar por que um corte de três segundos comunica melhor que a versão de quatorze segundos.",
+    "audience": "Criadores que automatizam edição sem querer perder intenção humana.",
+    "thesis": "Automação boa executa decisões; não substitui direção.",
+    "tone": "Curioso, preciso e sem euforia artificial.",
+    "transformation": "Converter uma afirmação abstrata em comparação visual mensurável."
+  },
+  "structure": [
+    {
+      "block": "hook",
+      "question": "Qual das duas versões comunica primeiro?",
+      "proof": "Duas timelines com cronômetro visível.",
+      "pace": "fast"
+    },
+    {
+      "block": "context",
+      "question": "Por que a versão longa parece lenta?",
+      "proof": "Marcação dos onze segundos sem informação nova.",
+      "pace": "medium"
+    },
+    {
+      "block": "payoff",
+      "question": "O que deve ser automatizado?",
+      "proof": "Antes/depois e regra de decisão resumida.",
+      "pace": "slow"
+    }
+  ],
+  "scene_reasoning": [
+    {
+      "scene_id": "scene_001",
+      "goal": "Criar uma comparação imediata",
+      "emotion": "curiosity",
+      "visual_choice": "before_after_timeline",
+      "cut_choice": "hard_cut",
+      "motion_choice": "none",
+      "caption_choice": "Qual comunica primeiro?",
+      "audio_choice": "sem música durante a comparação",
+      "why_it_works": "A diferença já é visual; efeitos reduziriam a clareza."
+    },
+    {
+      "scene_id": "scene_002",
+      "goal": "Localizar o tempo desperdiçado",
+      "emotion": "discovery",
+      "visual_choice": "annotated_timeline",
+      "cut_choice": "hard_cut",
+      "motion_choice": "slow_zoom_in",
+      "caption_choice": "11 segundos sem informação",
+      "audio_choice": "hit leve ao aparecer o número",
+      "why_it_works": "A marcação transforma opinião em evidência mensurável."
+    },
+    {
+      "scene_id": "scene_003",
+      "goal": "Fechar a tese com respiro",
+      "emotion": "clarity",
+      "visual_choice": "clean_background_statement",
+      "cut_choice": "dip_to_black",
+      "motion_choice": "none",
+      "caption_choice": "Automatize a execução. Dirija a decisão.",
+      "audio_choice": "pausa curta antes da frase",
+      "why_it_works": "A redução de estímulo dá peso à conclusão."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_001",
+      "duration": "auto",
+      "narration": "Qual dessas duas versões explica primeiro?",
+      "voice_audio": "",
+      "visuals": [
+        {
+          "type": "image",
+          "path": "assets/images/timeline_comparison.png",
+          "fit": "contain",
+          "motion": "none"
+        }
+      ],
+      "captions": {
+        "enabled": true,
+        "mode": "auto_from_narration",
+        "text": "Qual comunica primeiro?",
+        "style": "youtube_highlight"
+      },
+      "transition_in": "none",
+      "transition_out": "hard_cut",
+      "sfx": [],
+      "overlays": [],
+      "editor_notes": {
+        "emotion": "curiosity",
+        "pace": "fast",
+        "visual_intensity": 1,
+        "reason": "Abrir com comparação real e cronômetro, sem explicar antes de mostrar."
+      }
+    },
+    {
+      "id": "scene_002",
+      "duration": "auto",
+      "narration": "A diferença está neste intervalo. Onze segundos passam sem informação nova.",
+      "voice_audio": "",
+      "visuals": [
+        {
+          "type": "image",
+          "path": "assets/images/timeline_annotated.png",
+          "fit": "contain",
+          "motion": "slow_zoom_in"
+        }
+      ],
+      "captions": {
+        "enabled": true,
+        "mode": "auto_from_narration",
+        "text": "11 segundos sem informação",
+        "style": "youtube_highlight",
+        "highlight_words": [
+          "11 segundos"
+        ]
+      },
+      "transition_in": "hard_cut",
+      "transition_out": "hard_cut",
+      "sfx": [
+        {
+          "path": "assets/sfx/short_hit.wav",
+          "at": 1.1,
+          "volume": 0.35
+        }
+      ],
+      "overlays": [
+        {
+          "type": "circle",
+          "at": 0.8,
+          "duration": 2.4,
+          "position": "center",
+          "width": 620,
+          "height": 150,
+          "color": "#EF4444CC"
+        }
+      ],
+      "editor_notes": {
+        "emotion": "discovery",
+        "pace": "medium",
+        "visual_intensity": 2,
+        "reason": "Guiar o olhar para o intervalo que prova a afirmação; o zoom termina na marcação."
+      }
+    },
+    {
+      "id": "scene_003",
+      "duration": "auto",
+      "narration": "Automatize a execução. Mas continue dirigindo a decisão.",
+      "voice_audio": "",
+      "visuals": [
+        {
+          "type": "color",
+          "color": "#0F172A",
+          "motion": "none"
+        }
+      ],
+      "captions": {
+        "enabled": true,
+        "mode": "auto_from_narration",
+        "text": "Dirija a decisão.",
+        "style": "impact_center",
+        "highlight_words": [
+          "decisão"
+        ]
+      },
+      "transition_in": "dip_to_black",
+      "transition_out": "fade",
+      "sfx": [],
+      "overlays": [],
+      "editor_notes": {
+        "emotion": "clarity",
+        "pace": "slow",
+        "visual_intensity": 0,
+        "reason": "Reduzir estímulo para a conclusão funcionar como síntese e não como novo argumento."
+      }
+    }
+  ],
+  "self_review": {
+    "hook": 8,
+    "clarity": 9,
+    "rhythm": 8,
+    "visual_variety": 7,
+    "transformative_editing": 9,
+    "low_mass_content_risk": 9,
+    "weakest_point": "A variedade depende de dois assets de timeline; confirmar que as composições são visualmente distintas.",
+    "next_revision": "Testar a leitura do círculo e do número no preview móvel."
+  }
+}
+

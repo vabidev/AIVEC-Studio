@@ -1,0 +1,24 @@
+[
+  {
+    "id": "seg_001",
+    "scene_id": "scene_bad_001",
+    "text": "No vídeo de hoje nós vamos falar sobre um assunto extremamente importante e muito interessante que com certeza vai mudar completamente a forma como você enxerga tudo isso.",
+    "caption": "No vídeo de hoje nós vamos falar sobre um assunto extremamente importante e muito interessante que com certeza vai mudar completamente a forma como você enxerga tudo isso.",
+    "pause_after_ms": 0
+  },
+  {
+    "id": "seg_002",
+    "scene_id": "scene_bad_001",
+    "text": "Você não vai acreditar porque isso é simplesmente incrível revolucionário impressionante e absolutamente imperdível.",
+    "caption": "ISSO É INCRÍVEL REVOLUCIONÁRIO IMPRESSIONANTE E ABSOLUTAMENTE IMPERDÍVEL",
+    "pause_after_ms": 0
+  },
+  {
+    "id": "seg_003",
+    "scene_id": "scene_bad_002",
+    "text": "Antes de continuar já deixa o like se inscreve no canal ativa o sininho e fica até o final porque o melhor ainda está por vir.",
+    "caption": "LIKE INSCREVA-SE ATIVE O SININHO E FIQUE ATÉ O FINAL",
+    "pause_after_ms": 0
+  }
+]
+

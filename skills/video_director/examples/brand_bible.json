@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "channel_name": "Código sem Hype",
+  "channel_promise": "Explicar ferramentas e tendências de tecnologia com testes, contexto e limitações reais, sem transformar novidade em propaganda.",
+  "target_audience": {
+    "primary": "Criadores, desenvolvedores iniciantes e profissionais curiosos sobre automação e IA local.",
+    "prior_knowledge": "Básico a intermediário.",
+    "needs": [
+      "Entender o que uma ferramenta realmente faz",
+      "Comparar opções por cenário",
+      "Evitar perda de tempo e promessas exageradas"
+    ]
+  },
+  "voice_tone": [
+    "claro",
+    "curioso",
+    "cético sem cinismo",
+    "direto",
+    "respeitoso"
+  ],
+  "humor": {
+    "type": "ironia leve e observacional",
+    "level": 2,
+    "scale": "0_sem_humor_a_5_muito_humor",
+    "avoid": [
+      "humilhação",
+      "meme sem contexto",
+      "piada em tema sensível",
+      "sarcasmo contra iniciantes"
+    ]
+  },
+  "technical_depth": {
+    "level": 3,
+    "scale": "1_introdutório_a_5_especialista",
+    "rule": "Explicar o conceito antes do jargão e mostrar pelo menos um exemplo prático."
+  },
+  "allowed_topics": [
+    "IA local",
+    "automação criativa",
+    "ferramentas de código",
+    "edição de vídeo",
+    "privacidade aplicada",
+    "comparações técnicas documentadas"
+  ],
+  "forbidden_topics": [
+    "rumor sem fonte",
+    "tutorial para fraude ou abuso",
+    "promessa de renda garantida",
+    "acusação pessoal não comprovada",
+    "reupload ou compilação sem transformação"
+  ],
+  "visual_identity": {
+    "primary_colors": [
+      "#0F172A",
+      "#38BDF8"
+    ],
+    "accent_colors": [
+      "#FACC15",
+      "#F8FAFC"
+    ],
+    "fonts": {
+      "headlines": "Inter Bold",
+      "body": "Inter Medium",
+      "fallback": "Arial"
+    },
+    "composition_rules": [
+      "Usar fundo escuro e acento azul para identidade, não como template rígido.",
+      "Reservar amarelo para números, alertas e palavras decisivas.",
+      "Preservar margens de segurança e espaço para evidência.",
+      "Variar entre tela cheia, comparação, detalhe, gráfico e respiro."
+    ],
+    "avoid": [
+      "gradiente genérico de IA",
+      "robô humanoide aleatório",
+      "excesso de glow",
+      "mesmo layout em todas as cenas"
+    ]
+  },
+  "caption_style": {
+    "position": "bottom",
+    "max_words_per_caption": 7,
+    "highlight_rule": "Destacar no máximo duas palavras por bloco, apenas quando mudarem a leitura.",
+    "case_rule": "Evitar caixa alta contínua.",
+    "mobile_readability": true
+  },
+  "thumbnail_style": {
+    "promise": "Mostrar conflito, resultado ou comparação real do vídeo.",
+    "max_text_words": 4,
+    "visual_rules": [
+      "Um foco principal",
+      "Contraste legível em tela pequena",
+      "Usar interface ou objeto real quando relevante",
+      "Não prometer resultado ausente do vídeo"
+    ],
+    "avoid": [
+      "rosto chocado sem contexto",
+      "setas e círculos sem evidência",
+      "copiar thumbnail de concorrente",
+      "mesma composição em sequência"
+    ]
+  },
+  "editing_rhythm": {
+    "default": "médio com aceleração em demonstrações e respiro antes de conclusões",
+    "review_interval_seconds": "15-25",
+    "hard_cut_target": "pelo menos metade das mudanças, salvo motivo editorial",
+    "silence_rule": "Permitir pausas curtas antes de revelações ou limitações importantes."
+  },
+  "recurring_scene_types": [
+    {
+      "name": "Teste na tela",
+      "function": "Demonstrar comportamento real da ferramenta."
+    },
+    {
+      "name": "Sem hype",
+      "function": "Mostrar uma limitação, condição ou cenário em que a promessa falha."
+    },
+    {
+      "name": "Para quem serve",
+      "function": "Converter comparação em recomendação condicionada ao público."
+    }
+  ],
+  "catchphrases_or_recurring_segments": [
+    {
+      "phrase": "Agora, sem hype.",
+      "max_frequency": "uma vez por vídeo e somente antes de uma limitação concreta"
+    }
+  ],
+  "anti_repetition_rules": [
+    "Não abrir dois vídeos consecutivos com o mesmo tipo de gancho.",
+    "Não repetir a mesma sequência de tipos visuais em vídeos consecutivos.",
+    "Variar a posição do quadro recorrente conforme a estrutura.",
+    "Não usar o bordão quando ele não acrescentar contraste.",
+    "Registrar semelhanças com os três vídeos anteriores e corrigir duas delas."
+  ],
+  "minimum_quality_standard": {
+    "rubric_average": 7.0,
+    "minimum_transformative_editing_score": 6,
+    "minimum_clarity_score": 7,
+    "required_checks": [
+      "fontes verificadas",
+      "TTS ouvido",
+      "legendas revisadas",
+      "preview assistido",
+      "promessa entregue"
+    ]
+  },
+  "channel_differentiator": "Combinar testes locais reproduzíveis, documentação primária e direção visual que mostra limitações com a mesma clareza usada para mostrar benefícios."
+}
+
