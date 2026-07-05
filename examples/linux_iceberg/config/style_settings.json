@@ -1,0 +1,17 @@
+{
+  "caption_style": {
+    "font": "Arial",
+    "font_size": 54,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFD400",
+    "stroke_color": "#000000",
+    "stroke_width": 3,
+    "position": "bottom",
+    "max_words_per_caption": 8
+  },
+  "audio": {
+    "voice_volume": 1.0,
+    "music_volume": 0.16,
+    "sfx_volume": 0.6
+  }
+}

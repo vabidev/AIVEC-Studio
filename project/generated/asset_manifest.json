@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "generated_at_utc": "2026-07-05T01:39:32.442118+00:00",
+  "asset_count": 4,
+  "assets": [
+    {
+      "id": "text_0001",
+      "type": "text",
+      "path": "project/input/text/captions.txt",
+      "filename": "captions.txt",
+      "extension": ".txt",
+      "size_bytes": 1,
+      "tags": [
+        "captions",
+        "text"
+      ],
+      "role": "text",
+      "safe_to_use": true,
+      "notes": ""
+    },
+    {
+      "id": "text_0002",
+      "type": "text",
+      "path": "project/input/text/facts.txt",
+      "filename": "facts.txt",
+      "extension": ".txt",
+      "size_bytes": 1,
+      "tags": [
+        "facts",
+        "text"
+      ],
+      "role": "text",
+      "safe_to_use": true,
+      "notes": ""
+    },
+    {
+      "id": "text_0003",
+      "type": "text",
+      "path": "project/input/text/notes.txt",
+      "filename": "notes.txt",
+      "extension": ".txt",
+      "size_bytes": 1,
+      "tags": [
+        "notes",
+        "text"
+      ],
+      "role": "text",
+      "safe_to_use": true,
+      "notes": ""
+    },
+    {
+      "id": "text_0004",
+      "type": "text",
+      "path": "project/input/text/roteiro.txt",
+      "filename": "roteiro.txt",
+      "extension": ".txt",
+      "size_bytes": 499,
+      "tags": [
+        "roteiro",
+        "text"
+      ],
+      "role": "text",
+      "safe_to_use": true,
+      "notes": ""
+    }
+  ],
+  "ignored_files": []
+}

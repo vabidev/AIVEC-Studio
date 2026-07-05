@@ -54,7 +54,8 @@ def check_template_dependence(scenes: list[dict[str, Any]]) -> list[QualityWarni
         return []
     signatures = []
     for scene in scenes:
-        visuals = tuple(str(item.get("type", "image")) for item in scene.get("visuals", []) if isinstance(item, dict))
+        visual = scene.get("visual", {}) if isinstance(scene.get("visual"), dict) else {}
+        visuals = (str(visual.get("mode", "missing")), str(visual.get("role", visual.get("asset_id", ""))))
         overlays = tuple(str(item.get("type", "text")) for item in scene.get("overlays", []) if isinstance(item, dict))
         signatures.append((visuals, overlays))
     dominant = max(signatures.count(signature) for signature in set(signatures))
@@ -67,4 +68,3 @@ def check_template_dependence(scenes: list[dict[str, Any]]) -> list[QualityWarni
             )
         ]
     return []
-

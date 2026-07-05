@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "video_title": "Iceberg do Linux",
+  "format": "youtube_16_9",
+  "music": {
+    "asset_id": "",
+    "volume": 0.16,
+    "loop": true
+  },
+  "scenes": [
+    {
+      "id": "scene_001",
+      "goal": "Abrir a pergunta central",
+      "narration_segment_ids": ["seg_001"],
+      "visual": {
+        "mode": "by_tag",
+        "tags": ["linux", "iceberg", "terminal"],
+        "fallback_role": "background"
+      },
+      "caption": {
+        "mode": "from_segments",
+        "style": "impact"
+      },
+      "motion": "quick_zoom",
+      "transition_in": "none",
+      "transition_out": "hard_cut",
+      "overlays": [],
+      "sfx": [],
+      "editor_notes": {
+        "emotion": "curiosity",
+        "pace": "fast",
+        "visual_intensity": 2,
+        "reason": "Apresentar a metáfora visual antes de explicar as camadas."
+      }
+    }
+  ]
+}

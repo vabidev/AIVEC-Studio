@@ -11,6 +11,15 @@ project/output/*.mp4
 project/output/*.wav
 project/output/logs/*
 !project/output/logs/.gitkeep
-project/assets/generated_voice/*
-!project/assets/generated_voice/.gitkeep
+project/input/audio/narration/generated/
+project/input/audio/narration/generated/*.edge.mp3
+project/input/audio/narration/compiled/
+project/input/audio/narration/seg_*.wav
+project/input/audio/narration/narration_master.wav
+!project/input/audio/narration/.gitkeep
 
+# Derivados recriados por sync; manifest, edit_plan e segmentos permanecem versionáveis
+project/generated/timeline.json
+project/generated/captions_timeline.json
+project/generated/final.srt
+project/generated/final.ass

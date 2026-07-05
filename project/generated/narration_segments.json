@@ -1,0 +1,51 @@
+[
+  {
+    "id": "seg_001",
+    "scene_id": "scene_001",
+    "text": "Um editor de vídeo pode ser simples sem ser genérico.",
+    "caption": "Um editor de vídeo pode ser simples sem ser genérico.",
+    "pause_after_ms": 260
+  },
+  {
+    "id": "seg_002",
+    "scene_id": "scene_001",
+    "text": "Na nova arquitetura, o usuário organiza imagens, vídeos, áudio e texto em pastas.",
+    "caption": "Na nova arquitetura, o usuário organiza imagens, vídeos, áudio e texto em pastas.",
+    "pause_after_ms": 260
+  },
+  {
+    "id": "seg_003",
+    "scene_id": "scene_002",
+    "text": "O ingest transforma essa biblioteca local em um manifest compacto e pesquisável.",
+    "caption": "O ingest transforma essa biblioteca local em um manifest compacto e pesquisável.",
+    "pause_after_ms": 260
+  },
+  {
+    "id": "seg_004",
+    "scene_id": "scene_002",
+    "text": "Depois, a inteligência artificial atua como diretora.",
+    "caption": "Depois, a inteligência artificial atua como diretora.",
+    "pause_after_ms": 260
+  },
+  {
+    "id": "seg_005",
+    "scene_id": "scene_003",
+    "text": "Ela escolhe assets existentes, explica o motivo de cada cena e edita apenas o plano.",
+    "caption": "Ela escolhe assets existentes, explica o motivo de cada cena e edita apenas o plano.",
+    "pause_after_ms": 260
+  },
+  {
+    "id": "seg_006",
+    "scene_id": "scene_003",
+    "text": "O resultado é um fluxo local, revisável e econômico em tokens.",
+    "caption": "O resultado é um fluxo local, revisável e econômico em tokens.",
+    "pause_after_ms": 260
+  },
+  {
+    "id": "seg_007",
+    "scene_id": "scene_004",
+    "text": "A direção continua humana; a parte repetitiva fica automatizada.",
+    "caption": "A direção continua humana; a parte repetitiva fica automatizada.",
+    "pause_after_ms": 260
+  }
+]

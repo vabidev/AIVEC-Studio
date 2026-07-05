@@ -1,6 +1,0 @@
-Um editor de vídeo pode ser simples sem ser genérico.
-
-Primeiro, cada cena declara sua intenção, seus visuais e seu ritmo. Depois o sistema gera ou recebe a narração, mede o áudio e sincroniza as legendas. Por fim, o vídeo é renderizado localmente.
-
-O JSON não substitui direção. Ele torna a direção legível, revisável e editável por pessoas e agentes de IA.
-

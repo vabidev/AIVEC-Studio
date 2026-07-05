@@ -1,7 +1,7 @@
 {
   "caption_style": {
     "font": "Arial",
-    "font_size": 64,
+    "font_size": 54,
     "color": "#FFFFFF",
     "highlight_color": "#FFD400",
     "stroke_color": "#000000",
@@ -11,7 +11,7 @@
     "position": "bottom",
     "line_spacing": 10,
     "highlight_keywords": true,
-    "max_words_per_caption": 7,
+    "max_words_per_caption": 8,
     "max_width_percent": 0.84,
     "style": "youtube_highlight"
   },
@@ -27,4 +27,3 @@
     "use_repeated_templates": false
   }
 }
-
