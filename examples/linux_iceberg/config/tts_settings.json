@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "engine": "auto",
+  "language": "pt-BR",
+  "sample_rate": 22050,
+  "pause_between_segments_ms": 180,
+  "engines": {
+    "silent": {
+      "enabled": true,
+      "words_per_minute": 155
+    }
+  }
+}

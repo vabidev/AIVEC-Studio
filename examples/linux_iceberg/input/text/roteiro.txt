@@ -1,0 +1,3 @@
+O Linux que muita gente conhece começa com distribuições amigáveis. Mas, abaixo da superfície, existem decisões técnicas, conflitos históricos e falhas de segurança que mudaram todo o ecossistema.
+
+Este exemplo mostra como separar o roteiro em cenas e escolher uma biblioteca local por tags, sem gerar uma imagem nova para cada frase.

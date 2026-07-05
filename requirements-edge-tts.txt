@@ -1,0 +1,2 @@
+# Dependência online opcional para a engine Edge TTS no Linux nativo.
+edge-tts>=7.2.8,<8.0

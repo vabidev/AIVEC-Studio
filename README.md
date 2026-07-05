@@ -1,459 +1,350 @@
-# AIVEC Studio
+# AIVEC Studio V2
 
-**AIVEC Studio** é um editor de vídeo local e declarativo criado para pessoas e agentes de IA. Roteiro, cenas, voz, legendas, movimentos, transições, overlays e mixagem são descritos em arquivos JSON; ferramentas como Codex, Aider ou OpenCode podem administrar a edição alterando arquivos e executando comandos locais.
+Folder-Based AI Video Editor
 
-O projeto não exige integração com OpenAI, Gemini, Claude, ElevenLabs ou APIs pagas. Ele foi desenhado como uma base extensível, mas já inclui um exemplo funcional. Sem imagens ou TTS instalados, usa fundos coloridos, tipografia e áudio silencioso para validar todo o fluxo.
+AIVEC Studio não é um gerador mágico de vídeos. É um editor local baseado em pastas, um manifest de assets e um plano de edição compacto.
 
-## ⭐ Uma estrela faz diferença
+Você coloca arquivos locais nas pastas de entrada. O comando ingest cataloga tudo em asset_manifest.json. Depois, Codex, Aider, OpenCode ou outra IA atua como diretora: lê o roteiro e o manifest, escolhe assets existentes por ID, tag ou função narrativa e edita edit_plan.json.
 
-Se o AIVEC Studio ajudar você, considere clicar em **Star** neste repositório. Eu desenvolvo este projeto de forma independente, e cada estrela é importante para mim: mostra que o trabalho está sendo útil, ajuda outras pessoas a encontrarem o projeto e me dá motivação para continuar melhorando, documentando e criando novos recursos.
+A IA não precisa criar uma imagem para cada cena. Essa é a ideia central da V2.
 
-Você pode deixar sua estrela aqui: [github.com/vabidev/AIVEC-Studio](https://github.com/vabidev/AIVEC-Studio).
+## Princípios
 
-## Por que o projeto existe
-
-A maioria das automações de vídeo esconde decisões dentro de interfaces ou serviços fechados. O AIVEC Studio segue outra direção: a edição fica registrada em arquivos legíveis, versionáveis e revisáveis. Assim, uma pessoa ou IA consegue entender por que uma cena existe, trocar assets, ajustar ritmo, regenerar narração e reproduzir o vídeo sem depender de uma plataforma específica.
-
-O objetivo não é produzir vídeos em massa. O projeto inclui validação técnica, análise criativa e uma skill de direção para incentivar pesquisa confiável, identidade de canal, edição transformativa e decisões com intenção.
-
-## O que ele faz
-
-- valida configurações, cenas e caminhos de assets;
-- gera narração por segmento com Piper, eSpeak NG, comando customizado ou silêncio;
-- mede a duração real de áudio com `ffprobe` ou, para WAV PCM, com o próprio Python;
-- concatena segmentos e pausas em WAVs por cena e em uma narração master;
-- gera `captions_timeline.json`, SRT e ASS;
-- renderiza imagens, vídeos, fundos, texto, overlays e legendas com MoviePy/FFmpeg;
-- mistura voz, efeitos locais e música em loop;
-- gera preview reduzido e vídeo final H.264/AAC;
-- aponta padrões criativos que costumam produzir vídeos genéricos;
-- inclui uma skill de direção para agentes de IA.
-
-Tudo é local. O projeto não baixa modelos, não clona repositórios e não envia conteúdo para serviços externos.
+- Funciona com arquivos locais; não usa API externa nem depende de internet.
+- Não baixa vídeos do YouTube.
+- Não ensina reupload, pirataria ou automação abusiva.
+- O usuário é responsável por direitos, licenças e permissões dos assets.
+- FFmpeg e FFprobe fazem a leitura e a renderização de mídia.
+- MoviePy e Pillow compõem vídeo, movimentos, textos e overlays.
+- TTS é opcional e possui fallback silencioso.
+- edit_plan.json guarda decisões editoriais; asset_manifest.json guarda dados técnicos.
 
 ## Requisitos
 
-- Python 3.10 ou superior;
-- FFmpeg e FFprobe disponíveis no `PATH`;
-- dependências de `requirements.txt`;
-- Piper ou eSpeak NG apenas se a engine correspondente for escolhida.
+- Python 3.10 ou mais recente
+- FFmpeg
+- FFprobe
+- Dependências de requirements.txt
 
-Confirme o FFmpeg:
+Instalação:
 
-```bash
-ffmpeg -version
-ffprobe -version
-```
+    python -m venv .venv
+    .venv\Scripts\activate
+    pip install -r requirements.txt
 
-## Instalação
+No Linux ou Termux, ative o ambiente conforme o shell. Instale FFmpeg pelo gerenciador da plataforma. O suporte de cada engine TTS varia; o projeto não promete Piper ou eSpeak perfeito em todo ambiente Termux.
 
-Clone o repositório e entre na pasta:
+Verifique o ambiente:
 
-```bash
-git clone https://github.com/vabidev/AIVEC-Studio.git
-cd AIVEC-Studio
-```
+    python src/main.py doctor
 
-Crie opcionalmente um ambiente virtual e instale:
-
-```bash
-pip install -r requirements.txt
-```
-
-No Windows, `py -3.10` pode substituir `python`. Não é necessário instalar TTS para o primeiro teste: a configuração padrão usa `silent`.
-
-## Primeiro fluxo completo
-
-```bash
-python src/main.py validate
-python src/main.py tts
-python src/main.py sync
-python src/main.py quality-check
-python src/main.py preview
-python src/main.py render
-```
-
-Arquivos produzidos:
-
-- `project/assets/generated_voice/seg_*.wav`: voz por segmento;
-- `project/assets/generated_voice/scene_*.wav`: voz concatenada por cena;
-- `project/assets/generated_voice/narration_master.wav`: narração completa;
-- `project/subtitles/captions_timeline.json`: timestamps estruturados;
-- `project/subtitles/final.srt`: legenda convencional;
-- `project/subtitles/final.ass`: legenda estilizada;
-- `project/output/preview.mp4`: preview;
-- `project/output/final_video.mp4`: render final;
-- `project/output/logs/last_run.json`: resumo da última operação.
+Piper e eSpeak NG são opcionais. FFmpeg, FFprobe, MoviePy, Pillow, as pastas e a permissão de escrita são verificações essenciais.
 
 ## Estrutura
 
-```text
-project/config/           configurações globais
-project/roteiro/          roteiro, cenas e segmentos de voz
-project/assets/           mídia local organizada por tipo
-project/subtitles/        timeline e legendas geradas
-project/output/           previews, renders e logs
-src/                      motor Python
-skills/video_director/    instruções de direção para agentes
-examples/                 exemplos alternativos de JSON
-```
+    AIVEC-Studio/
+      project/
+        channel/
+          brand_bible.json
+        config/
+          video_settings.json
+          style_settings.json
+          tts_settings.json
+        input/
+          images/
+          videos/
+          audio/
+            narration/
+            music/
+            sfx/
+          text/
+            roteiro.txt
+            captions.txt
+            facts.txt
+            notes.txt
+          fonts/
+        generated/
+          asset_manifest.json
+          edit_plan.json
+          timeline.json
+          narration_segments.json
+          captions_timeline.json
+          final.srt
+          final.ass
+        output/
+          preview.mp4
+          final_video.mp4
+          logs/
+      src/
+        ingest/
+        planning/
+        render/
+        audio/
+        captions/
+        tts/
+        quality/
+        utils/
+      skills/
+        video_director/
 
-Os caminhos em JSON são relativos à pasta `project/`. Por exemplo, `assets/images/casa.png` aponta para `project/assets/images/casa.png`. Também são aceitos caminhos começando por `project/` e caminhos absolutos, embora caminhos relativos sejam mais portáveis.
+## Fluxo recomendado
+
+Sem TTS:
+
+    python src/main.py doctor
+    python src/main.py ingest
+    python src/main.py auto-plan
+    python src/main.py validate
+    python src/main.py quality-check
+    python src/main.py preview
+    python src/main.py render
+
+Com TTS:
+
+    python src/main.py ingest
+    python src/main.py auto-plan
+    python src/main.py tts
+    python src/main.py sync
+    python src/main.py preview
+    python src/main.py render
+
+Para um projeto dirigido por IA, gere o rascunho, peça à IA para revisar edit_plan.json, rode validate e quality-check, gere um preview e ajuste o plano antes do render final.
 
 ## Comandos
 
-### `validate`
+### doctor
 
-```bash
-python src/main.py validate
-```
+Verifica versão do Python, FFmpeg, FFprobe, MoviePy, Pillow, Piper, eSpeak NG, pastas obrigatórias e permissão de escrita. Ferramentas TTS ausentes aparecem como avisos opcionais.
 
-Verifica JSON inválido, configuração ausente, resolução, FPS, IDs duplicados, cena sem visual, duração impossível, assets ausentes, engine TTS, modelo Piper e fonte customizada. Erros bloqueiam preview/render; avisos não.
+### ingest
 
-### `tts`
+Varre recursivamente imagens, vídeos, narração, música, SFX, textos e fontes. Gera project/generated/asset_manifest.json.
 
-```bash
-python src/main.py tts
-```
+Para cada asset, registra:
 
-Se `narration_segments.json` contém itens, gera um WAV para cada segmento e grava `audio_path` no próprio JSON. Sem segmentos, gera um WAV por cena a partir de `narration` e atualiza `voice_audio`.
+- ID estável sempre que o caminho já existia no manifest anterior;
+- tipo, caminho, nome, extensão e tamanho;
+- duração de áudio e vídeo;
+- largura, altura e orientação de imagem e vídeo;
+- tags derivadas do nome, das pastas e de metadados simples;
+- função sugerida, segurança de uso declarada e notas de leitura.
 
-O comando nunca baixa uma voz. A engine precisa estar instalada/configurada, exceto `silent`.
+O tagueamento é determinístico e local. Não usa IA.
 
-### `sync`
+Exemplos de bons nomes:
 
-```bash
-python src/main.py sync
-```
+- linux_terminal_background.png
+- iceberg_layer_01_surface.png
+- fedora_card.png
+- zorin_brave_browser_discussion.png
+- xz_utils_security_warning.png
+- package_supply_chain_diagram.png
 
-Mede cada áudio, soma `pause_after_ms`, cria o áudio por cena, atualiza cenas com `duration: "auto"`, gera a timeline e exporta SRT/ASS. Rode novamente depois de mudar texto, voz, velocidade ou pausas.
+Um arquivo chamado xz_warning_security.png recebe tags como xz, warning e security. Nomes descritivos tornam a biblioteca muito mais útil.
 
-O sincronismo é por segmento, deliberadamente. Não há alinhamento fictício por palavra nem transcrição automática.
+Formatos aceitos incluem PNG, JPEG, WebP, MP4, MOV, MKV, WebM, WAV, MP3, M4A, OGG, FLAC, TXT, MD, TTF e OTF. Arquivos desconhecidos são ignorados e listados no manifest.
 
-### `quality-check`
+### auto-plan
 
-```bash
-python src/main.py quality-check
-```
+Lê:
 
-Emite alertas não bloqueantes sobre:
+- project/input/text/roteiro.txt;
+- captions.txt, facts.txt e notes.txt quando presentes;
+- asset_manifest.json;
+- video_settings.json;
+- brand_bible.json.
 
-- cena longa e estática;
-- legenda longa;
-- excesso de overlays/SFX;
-- movimento repetido;
-- fade ou outra transição repetida;
-- intensidade plana;
-- dependência de imagens estáticas;
-- ausência de quebra de ritmo;
-- gancho visual fraco;
-- frases genéricas e estrutura de template.
+O comando separa o roteiro por frases, evita segmentos excessivamente longos, cria narration_segments.json e monta um edit_plan.json inicial. O rascunho alterna tipos visuais quando possível, evita repetição, prefere hard_cut e usa transição suave apenas como marca de bloco.
 
-Um alerta é uma pergunta editorial, não uma sentença. Se a repetição for intencional, registre o motivo em `editor_notes.reason`.
+O rascunho não é uma decisão editorial final. Ele existe para uma pessoa ou IA revisar com poucos tokens.
 
-### `preview`
+### validate
 
-```bash
-python src/main.py preview
-```
+Valida configs, manifest, plano, IDs, caminhos, extensões, resolução, FPS, duração, movimentos, transições, música, SFX, legendas e compatibilidade entre asset e função.
 
-Usa `video_settings.preview`: resolução menor, FPS reduzido e limite de duração. Salva `project/output/preview.mp4`.
+Antes do TTS, áudio ausente é aviso. JSON quebrado, arquivo do manifest ausente e asset de áudio usado como visual são erros.
 
-### `render`
+### tts
 
-```bash
-python src/main.py render
-```
+Lê preferencialmente project/generated/narration_segments.json. Se o arquivo ainda não existir, tenta criá-lo a partir do roteiro por meio do auto-plan.
 
-Valida novamente e exporta o vídeo completo para o nome configurado em `output_filename`, usando H.264 e AAC.
+As engines disponíveis são:
 
-Use `--debug` depois do comando para exibir traceback, por exemplo:
+- auto, que escolhe a melhor opção local disponível e usa silent somente como último fallback;
+- Edge TTS no Debian/WSL ou Linux nativo, que usa o serviço online da Microsoft e requer internet;
+- Windows SAPI local, usando vozes já instaladas no Windows;
+- Piper local;
+- eSpeak NG local;
+- comando CLI customizado;
+- silent, que gera WAV silencioso com duração estimada.
 
-```bash
-python src/main.py render --debug
-```
+Os segmentos são salvos em project/input/audio/narration/ e o caminho é registrado em narration_segments.json. Nenhum modelo é baixado automaticamente.
 
-## Configuração de vídeo
+Para Edge TTS no Linux nativo:
 
-`project/config/video_settings.json` controla resolução, FPS, fundo, transição padrão, música e preview.
+    python3 -m venv .venv
+    .venv/bin/pip install -r requirements.txt -r requirements-edge-tts.txt
+    sudo apt install ffmpeg
+    .venv/bin/python src/main.py tts
 
-Formatos recomendados:
+No Windows, a mesma engine usa o backend windows_wsl configurado em tts_settings.json. No Linux, usa linux_native e procura edge-tts e ffmpeg no PATH.
 
-| Uso | `format` | `resolution` |
-|---|---|---|
-| YouTube horizontal | `youtube_16_9` | `1920x1080` |
-| Shorts/Reels | `shorts_9_16` | `1080x1920` |
-| TikTok | `tiktok_9_16` | `1080x1920` |
-| Quadrado | `square_1_1` | `1080x1080` |
+### sync
 
-Exemplo de música global:
+Mede a duração real de cada áudio com FFprobe, concatena segmentos por cena, preserva pausas e gera:
 
-```json
-{
-  "background_music": "assets/music/trilha.wav"
-}
-```
+- captions_timeline.json;
+- final.srt;
+- final.ass;
+- timeline.json.
 
-A música é repetida até o fim e recebe `audio.music_volume` de `style_settings.json`.
+A sincronização é por segmento, não por palavra. Quando falta áudio, o comando usa duração estimada e registra um aviso claro.
 
-## Configuração de estilo
+### quality-check
 
-`project/config/style_settings.json` define fonte, tamanho, cores, contorno, posição, largura, quantidade de palavras, volumes e princípios de identidade visual.
+O linter criativo procura:
 
-Para fonte customizada, copie `.ttf` ou `.otf` para `project/assets/fonts/` e use:
+- aparência de slideshow;
+- mesmo asset usado muitas vezes;
+- mesmas tags visuais sem variação;
+- excesso de slow_zoom_in;
+- excesso de fade e falta de hard_cut;
+- pouca presença de overlays;
+- legendas longas;
+- cenas longas e estáticas;
+- efeitos demais;
+- cena sem goal ou editor_notes.reason;
+- placeholder em excesso;
+- asset genérico sem relação de tags com a narração;
+- linguagem sensacionalista;
+- dependência de template;
+- risco de vídeo produzido em massa e sem valor transformativo.
 
-```json
-{
-  "caption_style": {
-    "font": "assets/fonts/MinhaFonte.ttf"
-  }
-}
-```
+Os avisos não bloqueiam automaticamente o render. Eles servem para orientar a revisão.
 
-Se uma fonte pelo nome, como `Arial`, não existir no sistema, o renderer tenta Arial/DejaVu Sans e por fim usa a fonte básica do Pillow.
+### preview
 
-## Escrevendo `scenes.json`
+Renderiza project/output/preview.mp4 com resolução e FPS menores e duração limitada pela seção preview de video_settings.json.
 
-Cada cena precisa de `id`, tempo resolvível e ao menos um visual. Exemplo:
+### render
 
-```json
-{
-  "id": "scene_001",
-  "duration": "auto",
-  "narration": "Texto oral desta cena.",
-  "voice_audio": "assets/generated_voice/scene_001.wav",
-  "visuals": [
+Renderiza project/output/final_video.mp4 com resolução e FPS finais, narração, música, SFX, legendas, overlays, movimentos e transições.
+
+Se um seletor visual não encontrar asset compatível, o render usa um placeholder e registra aviso. Um asset faltante não deve derrubar todo o preview.
+
+## O manifest
+
+Exemplo abreviado:
+
     {
+      "id": "img_0001",
       "type": "image",
-      "path": "assets/images/example.png",
-      "fit": "cover",
-      "motion": "slow_zoom_in"
+      "path": "project/input/images/linux_terminal_bg.png",
+      "filename": "linux_terminal_bg.png",
+      "extension": ".png",
+      "size_bytes": 842193,
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "tags": ["linux", "terminal", "background", "landscape"],
+      "role": "background",
+      "safe_to_use": true,
+      "notes": ""
     }
-  ],
-  "captions": {
-    "enabled": true,
-    "mode": "auto_from_narration",
-    "text": "Texto na tela",
-    "style": "youtube_highlight",
-    "highlight_words": ["tela"]
-  },
-  "transition_in": "none",
-  "transition_out": "hard_cut",
-  "sfx": [],
-  "overlays": [],
-  "editor_notes": {
-    "emotion": "curiosity",
-    "pace": "medium",
-    "visual_intensity": 1,
-    "reason": "Explicar a função desta composição."
-  }
-}
-```
 
-### Visuais
+Roles visuais:
 
-Tipos:
+- background
+- title_card
+- chapter_card
+- screenshot
+- diagram
+- timeline
+- warning
+- comparison
+- meme_reference
+- texture
+- b_roll
+- logo_like_text
+- placeholder
 
-- `image`: PNG/JPG/WebP local, com `fit: cover|contain`;
-- `video`: arquivo local, sem o áudio original, cortado ou repetido até preencher a cena;
-- `color`: fundo gerado com `color: "#172554"`;
-- `text`: fundo e texto principal gerados.
+safe_to_use significa apenas que o arquivo local foi fornecido para uso no projeto. Não é verificação jurídica automática.
 
-Vários visuais sem `at`/`duration` dividem igualmente a cena. Para controle explícito:
+## O plano compacto
 
-```json
-[
-  {"type": "image", "path": "assets/images/a.png", "duration": 1.5},
-  {"type": "image", "path": "assets/images/b.png", "at": 1.5, "duration": 2.5}
-]
-```
+O plano aponta para o manifest e não repete caminho, resolução ou metadados.
 
-Movimentos disponíveis: `none`, `slow_zoom_in`, `slow_zoom_out`, `pan_left`, `pan_right`, `pan_up`, `pan_down` e `auto`.
+Seleção direta:
 
-### Transições
-
-Disponíveis: `hard_cut`, `fade`, `crossfade`, `dip_to_black`, `quick_zoom` e `none`.
-
-O motor mantém as rampas dentro da duração declarada para preservar a timeline de voz/legenda. `hard_cut` é o padrão; evite transições decorativas em todas as cenas.
-
-### Overlays
-
-Tipos:
-
-- `text`: texto com `at`, `duration`, `position`, `font_size` e `color`;
-- `image`: imagem RGBA opcionalmente dimensionada por `width`/`height`;
-- `rectangle`: retângulo arredondado de destaque;
-- `circle` ou `marker`: círculo de marcação.
-
-Posições: `center`, `top`, `bottom`, `left`, `right`, `top_left`, `top_right`, `bottom_left`, `bottom_right`.
-
-### Efeitos sonoros
-
-```json
-{
-  "path": "assets/sfx/click.mp3",
-  "at": 1.2,
-  "volume": 0.5
-}
-```
-
-O volume final multiplica esse valor por `audio.sfx_volume`.
-
-## Escrevendo `narration_segments.json`
-
-```json
-[
-  {
-    "id": "seg_001",
-    "scene_id": "scene_001",
-    "text": "Esse vídeo parece normal.",
-    "caption": "Esse vídeo parece normal.",
-    "pause_after_ms": 120
-  },
-  {
-    "id": "seg_002",
-    "scene_id": "scene_001",
-    "text": "Mas há um detalhe que muda a leitura.",
-    "caption": "Um detalhe muda a leitura.",
-    "pause_after_ms": 250
-  }
-]
-```
-
-Mantenha IDs únicos, `scene_id` existente e uma ideia oral por segmento. `text` vai ao TTS; `caption` pode ser uma versão menor para a tela.
-
-Modos em `tts_settings.caption_mode`:
-
-- `scene`: uma legenda durante toda a cena;
-- `segment`: uma legenda por áudio;
-- `short_chunks`: quebra cada legenda em blocos com o limite de palavras do estilo e distribui o tempo proporcionalmente.
-
-## TTS local
-
-`project/config/tts_settings.json` seleciona a engine.
-
-### Silent
-
-```json
-{"engine": "silent"}
-```
-
-Gera WAV PCM silencioso com duração aproximada pela quantidade de palavras. É o padrão do exemplo e permite testar renderização sem voz instalada.
-
-### Piper
-
-Instale o Piper por conta própria, coloque modelo e configuração locais em `project/assets/voices/` e configure:
-
-```json
-{
-  "engine": "piper",
-  "engines": {
-    "piper": {
-      "enabled": true,
-      "command": "piper",
-      "model_path": "project/assets/voices/model.onnx",
-      "config_path": "project/assets/voices/model.onnx.json"
+    "visual": {
+      "mode": "asset_id",
+      "asset_id": "img_0007"
     }
-  }
-}
-```
 
-Se o executável ou modelo estiver ausente, o comando falha com mensagem clara e sem download automático.
+Seleção por tags:
 
-### eSpeak NG
-
-```json
-{
-  "engine": "espeak",
-  "engines": {
-    "espeak": {
-      "enabled": true,
-      "command": "espeak-ng",
-      "voice": "pt-br",
-      "speed": 165
+    "visual": {
+      "mode": "by_tag",
+      "tags": ["linux", "security", "warning"]
     }
-  }
-}
-```
 
-É leve e útil para prototipagem, embora menos natural.
+Seleção por função:
 
-### Custom CLI
-
-```json
-{
-  "engine": "custom_cli",
-  "engines": {
-    "custom_cli": {
-      "enabled": true,
-      "command_template": "meu-tts --text {text} --out {output} --lang {language}"
+    "visual": {
+      "mode": "by_role",
+      "role": "background"
     }
-  }
-}
-```
 
-Variáveis: `{text}`, `{output}`, `{language}` e `{voice}`. O comando é separado em argumentos e executado sem shell. Ele deve criar um WAV no caminho de `{output}`.
+Movimentos:
 
-## Organização de assets
+- none
+- slow_zoom_in
+- slow_zoom_out
+- pan_left
+- pan_right
+- pan_up
+- pan_down
+- quick_zoom
+- auto
 
-```text
-assets/images/           fotografias, ilustrações, prints e gráficos
-assets/videos/           trechos locais autorizados
-assets/audio/            áudio auxiliar
-assets/generated_voice/  saídas do TTS e sync
-assets/music/            trilhas licenciadas
-assets/sfx/              efeitos sonoros
-assets/fonts/            TTF/OTF
-assets/voices/           modelos locais, por exemplo Piper
-```
+Transições:
 
-Use nomes descritivos e estáveis. Não troque um arquivo mantendo o mesmo nome se a mudança alterar a intenção sem revisar `editor_notes`.
+- hard_cut
+- fade
+- crossfade
+- dip_to_black
+- quick_zoom
+- glitch_light
 
-## Como um agente de IA deve editar
+hard_cut é o padrão. Transição é pontuação, não decoração obrigatória.
 
-1. Ler [skills/video_director/SKILL.md](skills/video_director/SKILL.md).
-2. Inventariar assets existentes; não inventar arquivos.
-3. Escrever roteiro oral e segmentos.
-4. Planejar função narrativa, ritmo e prova visual antes de preencher efeitos.
-5. Editar JSON preservando IDs.
-6. Executar `validate`, `tts`, `sync`, `quality-check` e `preview` nessa ordem.
-7. Rever alertas e assistir ao preview.
-8. Renderizar apenas quando voz, legenda, ritmo e direitos estiverem revisados.
+## Como uma IA deve dirigir
 
-O agente não deve escolher `auto` para todas as decisões criativas. `auto` existe como fallback técnico; `editor_notes.reason` deve tornar a intenção auditável.
+1. Ler brand_bible.json.
+2. Ler roteiro, captions, facts e notes.
+3. Ler asset_manifest.json inteiro.
+4. Identificar blocos narrativos.
+5. Verificar se já existe um asset útil antes de pedir outro.
+6. Escolher por função, tag ou ID.
+7. Editar apenas edit_plan.json e, quando necessário, narration_segments.json.
+8. Usar overlays, texto, movimento e corte para transformar assets simples.
+9. Rodar quality-check.
+10. Corrigir repetições e placeholders.
+11. Gerar preview.
+12. Ajustar timing e renderizar.
 
-## Evitando aparência de produção em massa
+Não gere imagem nova para cada cena. Prefira montar o vídeo com biblioteca de assets, textos, overlays, movimentos e cortes.
 
-- abra com uma pergunta, consequência, demonstração ou contraste específico;
-- use visuais que provem ou expliquem, não stock que apenas combine com uma palavra;
-- varie unidades narrativas, não apenas transições;
-- mantenha cortes secos quando dão clareza;
-- crie respiro e contraste de intensidade;
-- elimine frases vagas e pedidos de engajamento sem função;
-- use prints anotados, gráficos próprios, comparações e detalhes;
-- faça cada imagem responder a uma pergunta narrativa;
-- revise o vídeo sem som e o áudio sem imagem.
+## Portabilidade
 
-## Direitos autorais e monetização
+Os caminhos salvos usam barras normais e são relativos à raiz do repositório. O código evita shell específico sempre que possível e funciona em Windows, Windows com WSL e Linux nativo. A engine Edge TTS seleciona o backend pela plataforma. Termux pode funcionar com Python e FFmpeg compatíveis, mas engines TTS, fontes e codecs variam por aparelho.
 
-Use somente material próprio, licenciado, em domínio público ou autorizado. Comentário, crítica ou edição transformativa não garantem automaticamente fair use, monetização ou ausência de Content ID; leis e políticas variam por país e plataforma. Guarde licenças, créditos e comprovantes. Quando houver dúvida, substitua o asset ou procure orientação jurídica adequada.
+## Segurança e uso responsável
 
-O software não baixa nem republica conteúdo de terceiros.
+O projeto só processa arquivos locais fornecidos pelo usuário. Não inclui busca, scraping, download de plataforma, evasão de direitos autorais ou fluxo de reupload. Use mídia própria, licenciada ou permitida e acrescente contexto, análise, ensino ou outra contribuição transformativa real.
 
-## Termux e Android
+## Exemplo
 
-No Termux, prefira engines e formatos leves. eSpeak NG pode servir como fallback; Piper pode exigir instalação ou compilação manual conforme arquitetura, versão do Android e pacotes disponíveis. `custom_cli` aceita qualquer motor local que produza WAV, e `silent` mantém o fluxo testável sem TTS real.
+examples/linux_iceberg mostra um roteiro, uma configuração e um plano compacto. Copie seus próprios arquivos para project/input, rode ingest e auto-plan e trate o exemplo apenas como ponto de partida.
 
-FFmpeg, permissões de armazenamento, fontes, codecs e pacotes Python variam por aparelho. Não há promessa de compatibilidade perfeita com todos os celulares. Trabalhe dentro do diretório acessível ao Termux, evite resoluções altas durante testes e use preview antes do render final.
-
-## Extensão do núcleo
-
-O projeto separa adapters (`src/tts`), sincronização (`src/sync`), qualidade (`src/quality`) e renderização. Novas engines devem implementar `BaseTTSEngine`; novas regras criativas devem retornar `QualityWarning`; novos visuais/overlays entram no renderer sem alterar o formato dos módulos existentes.
-
-Mantenha o princípio central: o JSON descreve decisões; o motor as executa; a revisão humana ou de agente verifica se elas têm intenção.
-
-## Gostou do AIVEC Studio?
-
-Deixe uma ⭐ no repositório. Esse gesto leva poucos segundos, mas é uma das formas mais importantes de apoiar o projeto, aumentar sua visibilidade e mostrar que vale a pena continuar desenvolvendo esta ferramenta aberta.
-
-[⭐ Dar uma estrela ao AIVEC Studio](https://github.com/vabidev/AIVEC-Studio)
+Licença: MIT.

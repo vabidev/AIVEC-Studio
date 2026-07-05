@@ -1,6 +1,6 @@
 {
   "enabled": true,
-  "engine": "silent",
+  "engine": "edge_tts",
   "language": "pt-BR",
   "voice_name": "default",
   "output_format": "wav",
@@ -12,8 +12,8 @@
     "piper": {
       "enabled": false,
       "command": "piper",
-      "model_path": "project/assets/voices/model.onnx",
-      "config_path": "project/assets/voices/model.onnx.json"
+      "model_path": "project/input/audio/narration/piper/model.onnx",
+      "config_path": "project/input/audio/narration/piper/model.onnx.json"
     },
     "espeak": {
       "enabled": true,
@@ -25,10 +25,33 @@
       "enabled": false,
       "command_template": "my-tts --text {text} --out {output}"
     },
+    "edge_tts": {
+      "enabled": true,
+      "voice": "pt-BR-AntonioNeural",
+      "rate": "+0%",
+      "volume": "+0%",
+      "pitch": "+0Hz",
+      "windows_wsl": {
+        "distro": "Debian",
+        "wsl_command": "wsl.exe",
+        "command": "/home/vab/.local/share/aivec-edge-tts/bin/edge-tts",
+        "ffmpeg_command": "/usr/bin/ffmpeg"
+      },
+      "linux_native": {
+        "command": "edge-tts",
+        "ffmpeg_command": "ffmpeg"
+      }
+    },
+    "windows_sapi": {
+      "enabled": true,
+      "command": "powershell.exe",
+      "voice": "Microsoft Maria Desktop",
+      "rate": 0,
+      "volume": 100
+    },
     "silent": {
       "enabled": true,
       "words_per_minute": 155
     }
   }
 }
-

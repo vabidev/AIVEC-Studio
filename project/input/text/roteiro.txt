@@ -1,0 +1,7 @@
+Um editor de vídeo pode ser simples sem ser genérico.
+
+Na nova arquitetura, o usuário organiza imagens, vídeos, áudio e texto em pastas. O ingest transforma essa biblioteca local em um manifest compacto e pesquisável.
+
+Depois, a inteligência artificial atua como diretora. Ela escolhe assets existentes, explica o motivo de cada cena e edita apenas o plano.
+
+O resultado é um fluxo local, revisável e econômico em tokens. A direção continua humana; a parte repetitiva fica automatizada.

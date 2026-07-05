@@ -1,0 +1,19 @@
+{
+  "channel_name": "AIVEC Studio",
+  "promise": "Explicar tecnologia com clareza, contexto e demonstração visual.",
+  "audience": "Pessoas curiosas sobre tecnologia e criação local.",
+  "voice": {
+    "tone": ["claro", "curioso", "direto"],
+    "avoid": ["sensacionalismo", "urgência artificial", "jargão sem explicação"]
+  },
+  "visual_identity": {
+    "primary_colors": ["#10121A", "#7DD3FC", "#FFD400"],
+    "caption_style": "alto contraste e poucas palavras",
+    "default_pace": "medium"
+  },
+  "editorial_rules": [
+    "Usar apenas arquivos locais com direito de uso.",
+    "Separar fato, inferência e opinião.",
+    "Preferir prova visual a B-roll genérico."
+  ]
+}
